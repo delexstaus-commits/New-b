@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SHADOW VIDEO EDITOR</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Sinhala font support -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">SHADOW VIDEO EDITOR</div>
+        <button id="exportBtn" class="export-btn">
+            <i class="fas fa-download"></i> EXPORT
+        </button>
+    </header>
+
+    <!-- Main Stage -->
+    <main class="main-container">
+        <div class="video-stage-container">
+            <div id="videoStage" class="video-stage">
+                <video id="videoPlayer" class="video-player" controls></video>
+                <div id="overlayContainer" class="overlay-container"></div>
+            </div>
+            
+            <div class="video-controls">
+                <button id="playPauseBtn" class="control-btn">
+                    <i class="fas fa-play"></i>
+                </button>
+                <button id="fullscreenBtn" class="control-btn">
+                    <i class="fas fa-expand"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Style Panel (Hidden by default) -->
+        <div id="stylePanel" class="style-panel">
+            <div class="panel-header">
+                <h3>Style Editor</h3>
+                <button id="closeStylePanel" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="panel-body">
+                <div class="style-group">
+                    <label>Text Color</label>
+                    <input type="color" id="textColorPicker" value="#ffffff">
+                </div>
+                <div class="style-group">
+                    <label>Font Size: <span id="fontSizeValue">24</span>px</label>
+                    <input type="range" id="fontSizeSlider" min="12" max="72" value="24">
+                </div>
+                <div class="style-group">
+                    <label>Background Color</label>
+                    <input type="color" id="bgColorPicker" value="#000000">
+                </div>
+                <div class="style-group">
+                    <label>Background Opacity: <span id="bgOpacityValue">50</span>%</label>
+                    <input type="range" id="bgOpacitySlider" min="0" max="100" value="50">
+                </div>
+                <div class="style-group">
+                    <label>Corner Radius: <span id="radiusValue">0</span>px</label>
+                    <input type="range" id="radiusSlider" min="0" max="50" value="0">
+                </div>
+                                <div class="style-group">
+                    <label>Padding Width: <span id="paddingWValue">8</span>px</label>
+                    <input type="range" id="paddingWSlider" min="0" max="100" value="8">
+                </div>
+                <div class="style-group">
+                    <label>Padding Height: <span id="paddingHValue">4</span>px</label>
+                    <input type="range" id="paddingHSlider" min="0" max="100" value="4">
+                </div>
+                <button id="applyStyles" class="apply-btn">Apply Styles</button>
+                <button id="editTextBtn" class="apply-btn secondary-btn" style="margin-top: 10px;">
+                    <i class="fas fa-edit"></i> Edit Text
+                </button>
+            </div>
+        </div>
+
+        <!-- Font Panel (Hidden by default) -->
+        <div id="fontPanel" class="font-panel">
+            <div class="panel-header">
+                <h3>Font Family</h3>
+                <button id="closeFontPanel" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="panel-body">
+                <div class="font-option" data-font="Arial, sans-serif">Arial</div>
+                <div class="font-option" data-font="'Times New Roman', serif">Times New Roman</div>
+                <div class="font-option" data-font="'Courier New', monospace">Courier New</div>
+                <div class="font-option" data-font="'Georgia', serif">Georgia</div>
+                <div class="font-option" data-font="'Verdana', sans-serif">Verdana</div>
+                <div class="font-option" data-font="'Noto Sans Sinhala', sans-serif">Noto Sans (Sinhala)</div>
+            </div>
+        </div>
+
+        <!-- Overlay Control Panel (New) -->
+        <div id="overlayControlPanel" class="overlay-control-panel">
+            <div class="panel-header">
+                <h3>Image Controls</h3>
+                <button id="closeOverlayControlPanel" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="panel-body">
+                <div class="control-group">
+                    <label>Rotation: <span id="rotationValue">0</span>°</label>
+                    <div class="rotation-controls">
+                        <button id="rotateLeftBtn" class="rotate-btn">
+                            <i class="fas fa-undo"></i> -45°
+                        </button>
+                        <button id="rotateResetBtn" class="rotate-btn">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                        <button id="rotateRightBtn" class="rotate-btn">
+                            <i class="fas fa-redo"></i> +45°
+                        </button>
+                    </div>
+                    <input type="range" id="rotationSlider" min="0" max="360" value="0">
+                </div>
+                <div class="control-group">
+                    <label>Scale: <span id="scaleValue">100</span>%</label>
+                    <div class="scale-controls">
+                        <button id="scaleDownBtn" class="scale-btn">
+                            <i class="fas fa-search-minus"></i> -25%
+                        </button>
+                        <button id="scaleResetBtn" class="scale-btn">
+                            <i class="fas fa-expand-alt"></i> 100%
+                        </button>
+                        <button id="scaleUpBtn" class="scale-btn">
+                            <i class="fas fa-search-plus"></i> +25%
+                        </button>
+                    </div>
+                    <input type="range" id="scaleSlider" min="25" max="300" value="100">
+                </div>
+                <button id="deleteOverlayBtn" class="delete-btn">
+                    <i class="fas fa-trash"></i> Delete Image
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Toolbar -->
+    <footer class="toolbar">
+        <button id="importBtn" class="toolbar-btn">
+            <i class="fas fa-video"></i>
+            <span>Import</span>
+        </button>
+        <button id="textBtn" class="toolbar-btn">
+            <i class="fas fa-font"></i>
+            <span>Text</span>
+        </button>
+        <button id="styleBtn" class="toolbar-btn">
+            <i class="fas fa-palette"></i>
+            <span>Style</span>
+        </button>
+        <button id="overlayBtn" class="toolbar-btn">
+            <i class="fas fa-image"></i>
+            <span>Overlay</span>
+        </button>
+        <button id="fontBtn" class="toolbar-btn">
+            <i class="fas fa-text-height"></i>
+            <span>Font</span>
+        </button>
+    </footer>
+
+    <!-- Hidden file inputs -->
+    <input type="file" id="videoInput" accept="video/*" style="display: none;">
+    <input type="file" id="imageInput" accept="image/*" style="display: none;">
+
+    <!-- Text Input Modal -->
+    <div id="textModal" class="modal text-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add / Edit Text</h3>
+                <button id="closeTextModal" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="text-input-container">
+                    <textarea id="textInput" class="text-input" 
+                              placeholder="Type your text here... Press Enter for new line." 
+                              autofocus></textarea>
+                    <div class="text-input-info">
+                        <span>Supports English & Sinhala</span>
+                        <span class="char-count">Characters: <span id="charCount">0</span></span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelTextBtn" class="cancel-btn">Cancel</button>
+                <button id="addTextConfirmBtn" class="confirm-btn">
+                    <i class="fas fa-plus"></i> Add Text
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div id="exportModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Export Video</h3>
+                <button id="closeExportModal" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Your video is being processed...</p>
+                <div class="export-progress">
+                    <div id="exportProgressBar" class="progress-bar"></div>
+                </div>
+                <p id="exportStatus">Preparing export...</p>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelExport" class="cancel-btn">Cancel</button>
+                <button id="downloadExport" class="download-btn" style="display: none;">
+                    <i class="fas fa-download"></i> Download
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
